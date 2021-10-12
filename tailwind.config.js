@@ -22,10 +22,11 @@ module.exports = {
         mono: ['"Fira Code"', ...defaultTheme.fontFamily.mono],
       },
       colors: {
-        blue: colors.teal,
-        cool: colors.blueGray,
+        highlight: '#EE8974',
+        bold: '#418492',
+        subtle: '#B4C2B2',
         dark: '#2A2A2F',
-        warm: colors.warmGray,
+        warm: '#FAF8F5',
         code: {
           green: '#b5f4a5',
           yellow: '#ffe484',
@@ -38,9 +39,14 @@ module.exports = {
       typography: (theme) => ({
         DEFAULT: {
           css: {
-            fontFamily: `${theme('fontFamily.serif')}`,
-            color: theme('colors.gray.800'),
+            // fontFamily: theme('fontFamily.serif'),
+            color: theme('colors.gray.700'),
             lineHeight: '1.5rem',
+            p: {
+              fontFamily: theme('fontFamily.serif'),
+              color: theme('colors.gray.700'),
+              lineHeight: '1.5rem',
+            },
             a: {
               color: theme('colors.blue.500'),
               '&:hover': {
@@ -49,21 +55,21 @@ module.exports = {
               code: { color: theme('colors.blue.500') },
             },
             h1: {
-              fontFamily: `${theme('fontFamily.sans')}`,
+              fontFamily: theme('fontFamily.sans'),
               fontWeight: '400',
               fontSize: '1.75em',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.800'),
             },
             h2: {
-              fontFamily: `${theme('fontFamily.sans')}`,
+              fontFamily: theme('fontFamily.sans'),
               fontWeight: '400',
               fontSize: '1.25em',
               letterSpacing: theme('letterSpacing.tight'),
               color: theme('colors.gray.800'),
             },
             h3: {
-              fontFamily: `${theme('fontFamily.sans')}`,
+              fontFamily: theme('fontFamily.sans'),
               fontWeight: '400',
               color: theme('colors.gray.800'),
             },

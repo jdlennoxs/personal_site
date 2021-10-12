@@ -2,27 +2,18 @@ import Image from 'next/image'
 import tw, { styled, theme } from 'twin.macro'
 import Link from '@/components/Link'
 
-const Container = styled.div(() => [tw`py-6`])
+const Container = styled.div(() => [tw`py-4`])
 
-const Border = styled.div(() => [
-  tw`h-full border border-gray-700 border-opacity-60 dark:border-gray-700 bg-white`,
-  tw`overflow-hidden`,
-  //   `
-  // &:hover {
-  //   box-shadow: inset 0 10px 5px -10px ${theme`colors.red.400`};
-  // }
-  // `
-])
 const CardLink = styled(Link)(() => [
   `&:hover {
     ${TextContainer}:before{
     transition-duration: .2s;
-    transform: scaleX(1);
-    background: ${theme`colors.red.400`};
+    transform: scaleX(0.5);
+    background: ${theme`colors.highlight`};
     }
   }`,
 ])
-const CardImage = styled(Image)(() => [tw`lg:h-48 md:h-36`, tw`object-cover object-center`])
+const CardImage = styled(Image)(() => [tw`object-cover object-center rounded-t-lg`])
 const TextContainer = styled.div(() => [
   `
 &:before {
@@ -36,9 +27,7 @@ background: ${theme`colors.gray.600`};
 transform: scaleX(.25);
 transform-origin: 0 0;
 transition: all .4s;
-}
-
-`,
+}`,
 ])
 
 const CoverImage = ({ href, title, imgSrc }) => (
@@ -60,21 +49,24 @@ const CoverImage = ({ href, title, imgSrc }) => (
 const Card = ({ title, description, imgSrc, href }) => (
   <Container>
     <CardLink href={href} aria-label={`Link to ${title}`}>
-      {/* <Border> */}
       {imgSrc ? (
         <CoverImage title={title} imgSrc={imgSrc} href={href} style={{ maxWidth: '544px' }} />
       ) : null}
-      <TextContainer style={{ maxWidth: '544px' }}>
-        <h2 className="text-2xl font-serif leading-8 tracking-tight my-3">
-          {/* {href ? (
+      <TextContainer>
+        <blockquote className="relative py-2">
+          <h4 className="text-lg">{title}</h4>
+          <p className="text-md font-serif font-light mt-2">{description}</p>
+        </blockquote>
+        {/* <h2 className="text-lg leading-8 tracking-tight my-3"> */}
+        {/* {href ? (
             <Link href={href} aria-label={`Link to ${title}`}>
               {title}
             </Link>
           ) : ( */}
-          {title}
-          {/* )} */}
-        </h2>
-        <p className="prose text-gray-500 max-w-none dark:text-gray-400 mb-3">{description}</p>
+        {/* {title} */}
+        {/* )} */}
+        {/* </h2>
+        <p className="prose text-gray-500 max-w-none dark:text-gray-400 mb-3">{description}</p> */}
         {/* {href && (
           <Link
             href={href}
@@ -85,7 +77,6 @@ const Card = ({ title, description, imgSrc, href }) => (
           </Link>
         )} */}
       </TextContainer>
-      {/* </Border> */}
     </CardLink>
   </Container>
 )

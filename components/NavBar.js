@@ -9,12 +9,12 @@ import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
 import tw, { styled, theme } from 'twin.macro'
 
-const TabLink = styled(Link)(({ isActive }) => [
-  tw`p-1 text-gray-600 sm:p-2 dark:text-gray-100 tracking-wide transition-all duration-300`,
-  tw`font-serif`,
-  tw`hover:(text-red-400)`,
+const TabLink = styled(Link)(({ active }) => [
+  tw`p-1 text-dark sm:p-2 dark:text-gray-100 tracking-wide transition-all duration-300`,
+  // tw`font-serif`,
+  tw`hover:(text-highlight) transition duration-500 ease-in-out`,
   // tw`bg-gradient-to-r from-red-600 to-red-400`,
-  isActive && tw`text-black`,
+  // active && tw`text-highlight`,
 
   // `
   // background-size: 200%;
@@ -33,13 +33,21 @@ const TabLink = styled(Link)(({ isActive }) => [
   // `,
 ])
 
+const SiteHeader = styled.div(() => [
+  tw`hidden h-6 font-sans text-dark sm:block`,
+  // `color: black;`,
+  // `-webkit-text-fill-color: transparent;`,
+  // `-webkit-text-stroke-width: 2px;`,
+  // `-webkit-text-stroke-color: #418492;`,
+])
+
 const StyledSpan = styled.span(() => [tw`last:(hidden)`, tw`inline text-red-400`])
 
 const NavBar = () => {
   const router = useRouter()
   return (
-    <header tw="py-4 border-gray-200">
-      <SectionContainer>
+    <header tw="py-8 border-gray-200">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
         <div tw="flex items-center justify-between">
           <div>
             <Link href="/" aria-label="Tailwind CSS Blog">
@@ -50,9 +58,7 @@ const NavBar = () => {
                   </span>
                 </div> */}
                 {typeof siteMetadata.headerTitle === 'string' ? (
-                  <div tw="hidden h-6 text-xl italic text-red-400 font-serif sm:block">
-                    {siteMetadata.headerTitle}
-                  </div>
+                  <SiteHeader>{siteMetadata.headerTitle}</SiteHeader>
                 ) : (
                   siteMetadata.headerTitle
                 )}
@@ -67,12 +73,12 @@ const NavBar = () => {
                     <TabLink
                       key={link.title}
                       href={link.href}
-                      isActive={router.pathname === link.href}
+                      //active={router.pathname === link.href}
                     >
                       {link.title}
                     </TabLink>
 
-                    <StyledSpan tw="text-red-400">{` • `}</StyledSpan>
+                    {/* <StyledSpan tw="text-highlight">{` • `}</StyledSpan> */}
                   </>
                 ))}
               </div>
@@ -87,7 +93,7 @@ const NavBar = () => {
             <MobileNav />
           </div>
         </div>
-      </SectionContainer>
+      </div>
     </header>
   )
 }

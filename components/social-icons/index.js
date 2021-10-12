@@ -30,7 +30,7 @@ const SocialIcon = ({ kind, href, size = 8 }) => {
     >
       <span className="sr-only">{kind}</span>
       <SocialSvg
-        className={`fill-current text-gray-200 dark:text-gray-200 hover:text-red-400 dark:hover:text-blue-400 h-${size} w-${size}`}
+        className={`fill-current text-dark dark:text-gray-200 hover:text-highlight dark:hover:text-blue-400 h-${size} w-${size}`}
       />
     </a>
   )

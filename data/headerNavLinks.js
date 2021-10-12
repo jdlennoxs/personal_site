@@ -1,5 +1,5 @@
 const headerNavLinks = [
-  { href: '/gardem', title: 'garden' },
+  { href: '/garden', title: 'garden' },
   { href: '/tags', title: 'tags' },
   { href: '/projects', title: 'projects' },
   { href: '/about', title: 'about' },
