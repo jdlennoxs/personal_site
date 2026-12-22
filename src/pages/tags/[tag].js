@@ -1,0 +1,54 @@
+import { PageSeo } from '@/common/components/seo/SEO'
+import siteMetadata from '@/data/siteMetadata'
+import ListLayout from 'src/common/layouts/ListLayout'
+import generateRss from 'src/modules/rss/generate-rss'
+import { getAllFilesFrontMatter } from 'src/modules/mdx/mdx'
+import { getAllTags } from 'src/modules/mdx/tags'
+import kebabCase from 'src/modules/mdx/utils/kebabCase'
+import fs from 'fs'
+import path from 'path'
+
+const root = process.cwd()
+
+export async function getStaticPaths() {
+  const tags = await getAllTags('blog')
+
+  return {
+    paths: Object.keys(tags).map((tag) => ({
+      params: {
+        tag,
+      },
+    })),
+    fallback: false,
+  }
+}
+
+export async function getStaticProps({ params }) {
+  const allPosts = await getAllFilesFrontMatter('blog')
+  const filteredPosts = allPosts.filter(
+    (post) => post.draft !== true && post.tags.map((t) => kebabCase(t)).includes(params.tag)
+  )
+
+  // rss
+  const rss = generateRss(filteredPosts, `tags/${params.tag}/index.xml`)
+  const rssPath = path.join(root, 'public', 'tags', params.tag)
+  fs.mkdirSync(rssPath, { recursive: true })
+  fs.writeFileSync(path.join(rssPath, 'index.xml'), rss)
+
+  return { props: { posts: filteredPosts, tag: params.tag } }
+}
+
+export default function Tag({ posts, tag }) {
+  // Capitalize first letter and convert space to dash
+  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
+  return (
+    <>
+      <PageSeo
+        title={`${tag} - ${siteMetadata.title}`}
+        description={`${tag} tags - ${siteMetadata.title}`}
+        url={`${siteMetadata.siteUrl}/tags/${tag}`}
+      />
+      <ListLayout posts={posts} title={title} />
+    </>
+  )
+}

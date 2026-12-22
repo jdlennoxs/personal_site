@@ -3,7 +3,13 @@ const colors = require('tailwindcss/colors')
 
 module.exports = {
   mode: 'jit',
-  purge: ['./pages/**/*.js', './components/**/*.js', './layouts/**/*.js', './lib/**/*.js'],
+  purge: [
+    './src/pages/**/*.js',
+    './src/common/**/*.js',
+    './src/modules/**/*.js',
+    './src/lib/**/*.js',
+    './src/components/**/*.js',
+  ],
   darkMode: 'class',
   theme: {
     extend: {
@@ -39,7 +45,7 @@ module.exports = {
       typography: (theme) => ({
         DEFAULT: {
           css: {
-            // fontFamily: theme('fontFamily.serif'),
+            fontFamily: theme('fontFamily.serif'),
             color: theme('colors.gray.700'),
             lineHeight: '1.5rem',
             p: {
